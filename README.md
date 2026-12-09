@@ -35,7 +35,7 @@ Stellar Theme 是一套面向 XBoard 的现代化用户端主题，基于 Vue 3�
 
 ## 技术栈
 
-版本以 [`package.json`](package.json) 为准，下表为 v1.1.0 锁定的主要版本。
+版本以 [`package.json`](package.json) 为准，下表为 v1.1.1 锁定的主要版本。
 
 | 技术 | 版本 | 用途 |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Stellar Theme 是一套面向 XBoard 的现代化用户端主题，基于 Vue 3�
 | Vue I18n | 11.4.x | 国际化 |
 | ECharts / Vue ECharts | 6.1.x / 8.3.x | 图表展示 |
 | Tailwind CSS / PostCSS / Sass | 3.4.x / 8.5.x / 1.101.x | 样式工具链 |
-| DOMPurify | 3.4.x | HTML 内容安全净化 |
+| DOMPurify | 3.5.x | HTML 内容安全净化 |
 
 ## 环境要求
 
@@ -146,7 +146,7 @@ window.settings = {
   description: 'Stellar Panel',
   assets_path: '/assets',
   theme: { color: 'default' },
-  version: '1.1.0',
+  version: '1.1.1',
   background_url: '',
   logo: '',
   landing_theme_mode: 'dark',
@@ -571,14 +571,19 @@ npm ci && npm run deps:check && npm run build
 
 # 3. 提交并推送 v* 标签，触发构建发布
 git add -A
-git commit -m "chore(release): v1.1.0"
-git tag -a v1.1.0 -m "v1.1.0"
+git commit -m "chore(release): vX.Y.Z"
+git tag -a vX.Y.Z -m "vX.Y.Z"
 git push origin main --follow-tags
 ```
 
 推送 `v*` 标签即创建 Release；在 Actions 页面手动运行（`workflow_dispatch`）只做构建校验，产物以 artifact 形式保留，不会创建 Release。Release 资产上传使用内置 `GITHUB_TOKEN`，工作流已声明 `permissions: contents: write`。
 
 ## 更新日志
+
+### v1.1.1
+
+- **依赖安全**：dompurify 3.4.18 → 3.5.1，修复 `GHSA-hrxw-jjj6-2g2j`（high）—— 嵌套 `<form>` 使模板表达式在重新解析已消毒输出时重新组装，绕过 `SAFE_FOR_TEMPLATES`；`npm audit --audit-level=high` 保持 0 项
+- **行为兼容**：按 `src/utils/sanitize.ts` 原配置实测，脚本标签、事件属性、`javascript:` 协议、`iframe`、`svg` 内脚本均正常剥离，`stellar-import` / `stellar-copy` 白名单自定义元素仍正常保留
 
 ### v1.1.0（本仓库首个发布，上游之后）
 
