@@ -159,14 +159,17 @@ onUnmounted(() => {
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
   padding: 24px;
-  max-width: 1440px;
-  margin: 0 auto;
-  width: 100%;
   display: flex;
   flex-direction: column;
 }
+/* 滚动容器占满全宽，滚动条贴窗口右缘；
+   1440px 宽度限制下放到页面根节点，内容仍居中显示 */
 .stellar-content > :deep(*) {
   flex-shrink: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .stellar-content > :deep(.tickets-page) {
   flex: 1;

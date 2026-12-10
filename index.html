@@ -103,9 +103,13 @@
       // 默认不要求订阅即可查看文档（登录即可）；需要关闭时在 env.js 中设为 true
       knowledge_require_subscription: false
     }
-    document.title = window.settings.title || 'Stellar'
   </script>
   <script src="./env.js"></script>
+  <script>
+    // 在 env.js 加载之后再设置标题：env.js 正常时直接显示真实站点名，
+    // 避免标题短暂停留在兜底值 "Stellar"；env.js 缺失时回退到兜底标题。
+    document.title = window.settings.title || 'Stellar'
+  </script>
 </head>
 <body>
   <div id="app">
