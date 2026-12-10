@@ -35,7 +35,7 @@ Stellar Theme 是一套面向 XBoard 的现代化用户端主题，基于 Vue 3�
 
 ## 技术栈
 
-版本以 [`package.json`](package.json) 为准，下表为 v1.1.1 锁定的主要版本。
+版本以 [`package.json`](package.json) 为准，下表为 v1.1.2 锁定的主要版本。
 
 | 技术 | 版本 | 用途 |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ window.settings = {
   description: 'Stellar Panel',
   assets_path: '/assets',
   theme: { color: 'default' },
-  version: '1.1.1',
+  version: '1.1.2',
   background_url: '',
   logo: '',
   landing_theme_mode: 'dark',
@@ -579,6 +579,11 @@ git push origin main --follow-tags
 推送 `v*` 标签即创建 Release；在 Actions 页面手动运行（`workflow_dispatch`）只做构建校验，产物以 artifact 形式保留，不会创建 Release。Release 资产上传使用内置 `GITHUB_TOKEN`，工作流已声明 `permissions: contents: write`。
 
 ## 更新日志
+
+### v1.1.2
+
+- **修复**：页面加载时浏览器标题短暂停留默认值 "Stellar" 的问题 —— `index.html` 中设置 `document.title` 的内联脚本原在 `env.js` 之前执行，现移至 `env.js` 加载之后，标题直接显示真实站点名（env.js 缺失时仍回退兜底标题）
+- **修复**：宽屏（主内容区宽度超过 1440px）下主内容区滚动条不在窗口最右缘的问题 —— `.stellar-content` 原同时为滚动容器与居中限宽盒（`max-width: 1440px; margin: 0 auto`），滚动条随内容框内缩；现滚动容器占满全宽、限宽居中下放至页面根节点，滚动条贴窗口右缘且内容保持居中
 
 ### v1.1.1
 
